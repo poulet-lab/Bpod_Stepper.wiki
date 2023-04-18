@@ -10,7 +10,7 @@ The root mean square current or RMS current of a stepper motor is a measure of t
 $$I_{\text{RMS}} = \frac{I_{\text{rated}}}{\sqrt{2}}$$
 
 
-## Voltage
+## Supply Voltage
 
 The current flow through the coils of a stepper motor is controlled by the driver. A stepper motor can operate at a range of voltages, as long as the driver is able to provide the necessary current to achieve the desired performance. A motor's rated voltage is derived through Ohm's law:
 
