@@ -22,8 +22,8 @@ This, however, is not the maximum voltage you can drive the motor at. When selec
 
 ## Warning / Disclaimer
 
-It's important to note that these guidelines should be used with caution. The actual safe parameters for a stepper motor may depend on a variety of factors, such as the ambient temperature, cooling conditions, and the duty cycle of the motor. It's always a good idea to consult the manufacturer's recommendations or seek expert advice if you're unsure about the safe operating conditions for your motor.
+It is important to note that these guidelines should be used with caution. The actual safe parameters for a stepper motor may depend on a variety of factors, such as the ambient temperature, cooling conditions, and the duty cycle of the motor. It's always a good idea to consult the manufacturer's recommendations or seek expert advice if you're unsure about the safe operating conditions for your motor.
 
-It is important to remember that a stepper motor has the ability to generate a substantial amount of mechanical force which may pose a risk of injury or even death to humans or animals. Therefore, it is crucial to properly scale the motor and its parameters based on the specific requirements and to implement appropriate safety measures such as emergency shutdown and end switches.
+Furthermore, remember that a stepper motor has the ability to generate a substantial amount of mechanical force which may pose a risk of injury or even death to humans or animals. Therefore, it is crucial to properly scale the motor and its parameters based on the specific requirements and to implement appropriate safety measures such as emergency shutdown and end switches.
 
 The authors of the _Bpod Stepper Module_ will not be liable for any damages arising from its use, even if advised of the possibility of such damages. Please refer to section 16 of the [GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt) for details.
