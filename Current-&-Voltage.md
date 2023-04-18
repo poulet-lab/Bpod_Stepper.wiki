@@ -12,9 +12,10 @@ $$I_{\text{RMS}} = \frac{I_{\text{rated}}}{\sqrt{2}}$$
 
 ## Supply Voltage
 
-The current flow through the coils of a stepper motor is controlled by the driver. A stepper motor can operate at a range of voltages, as long as the driver is able to provide the necessary current to achieve the desired performance. A motor's rated voltage is derived through Ohm's law:
+The current flow through the coils of a stepper motor is controlled by the driver. A stepper motor can operate at a range of voltages, as long as the driver is able to provide the necessary current to achieve the desired performance. A motor's rated voltage is derived through [Ohm's law](https://en.wikipedia.org/wiki/Ohm%27s_law):
 
 $$U_{\text{rated}} = R_{\text{coil}} * I_{\text{rated}}$$
+
 
 This, however, is not the maximum voltage you can drive the motor at. When selecting the driver supply voltage, keep in mind that a higher voltage results in greater torque at higher velocities as the coil current increases more rapidly. The motor's torque diagrams are typically based on a specific supply voltage, but you can adjust the velocity axis in proportion to the supply voltage to adapt the curve. For example, if the curve is based on a 48V supply voltage and you plan to operate at 24V, you can halve all values on the x-axis to estimate the motor's performance. As a rule of thumb use between 4 and 22 times the rated voltage as a supply  voltage.
 
