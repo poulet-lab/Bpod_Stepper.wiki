@@ -1,10 +1,10 @@
-The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](https://www.sanworks.io/shop/products.php?productFamily=bpod) using its serial command interface.
+The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](https://www.sanworks.io/shop/products.php?productFamily=bpod) using a serial command interface.
 
 
-# Moving the Motor
+# Control of Movement
 The following serial commands control the movement of the motor. All movements can be interrupted by activation of an end-switch or issuance of a stop command. The Stepper Module will try to keep track of the position at all times (it should be able to do so unless there is a loss of steps). This way, you can target absolute positions. Some of the following commands can also be [bound to one of the IO ports](#bind-movement-trigger-to-IO-port).
 
-* ## Control of Movement
+* ## Move forwards
 
   Start continuous movement forwards.
 
