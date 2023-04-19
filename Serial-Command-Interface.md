@@ -4,13 +4,15 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 
 # Motor Parameters
 
-* ## Set RMS current
-  Set the driver's RMS current output to the motor (up to 850mA for TMC2130, up to 2000mA for TMC5160).
+### RMS current
+The RMS (root mean square) current of a stepper motor is an indication of the average current drawn by the motor while in operation. Depending on the driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving versus one that is resting.
+
+  * ##### Set RMS current
 
       PUT 1 uInt8:  73 ('I')
       PUT 1 uInt16: RMS current [mA]
 
-* ## Get RMS current
+  * ## Get RMS current
 
       PUT 2 uInt8:  71, 73 ('GI')
       GET 1 uInt16: RMS current [mA]
