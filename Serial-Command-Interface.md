@@ -1,6 +1,70 @@
 The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](https://www.sanworks.io/shop/products.php?productFamily=bpod) using a serial command interface.
 
 
+
+# Motor Parameters
+
+* ## Set RMS current
+  Set the driver's RMS current output to the motor (up to 850mA for TMC2130, up to 2000mA for TMC5160).
+
+      PUT 1 uInt8:  73 ('I')
+      PUT 1 uInt16: RMS current [mA]
+
+* ## Get RMS current
+
+      PUT 2 uInt8:  71, 73 ('GI')
+      GET 1 uInt16: RMS current [mA]
+
+* ## Set hold current
+  Set the current for standstill (up to 850mA for TMC2130, up to 2000mA for TMC5160; 0mA corresponds to free-wheeling mode).
+
+      PUT 1 uInt8:  73 ('i')
+      PUT 1 uInt16: hold current [mA]
+
+* ## Get RMS current
+
+      PUT 2 uInt8:  71, 73 ('Gi')
+      GET 1 uInt16: hold current [mA]
+
+* ## Set chopper mode
+  You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
+
+      PUT 1 uInt8:  67 ('C')
+      PUT 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
+
+* ## Get chopper mode
+
+      PUT 2 uInt8:  71, 67 ('GC')
+      GET 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
+
+
+
+# Movement Parameters
+All of the motors movements are defined by an acceleration phase, a peak velocity and a deceleration phase (the sole exception being the [emergency stop](#emergency-stop)).
+
+* ## Set Acceleration
+  This parameter is valid for, both, the acceleration and the deceleration phase.
+
+      PUT 1 uInt8:  65 ('A')
+      PUT 1 uInt16: acceleration [steps / s^2]
+
+* ## Get Acceleration
+
+      PUT 2 uInt8:  71, 65 ('GA')
+      GET 1 uInt16: acceleration [steps / s^2]
+
+* ## Set peak velocity
+
+      PUT 1 uInt8:  86 ('V')
+      PUT 1 uInt16: peak velocity [steps / s]
+
+* ## Get peak velocity
+
+      PUT 2 uInt8:  71, 86 ('GV')
+      GET 1 uInt16: peak velocity [steps / s]
+
+
+
 # Control of Movement
 The following serial commands control the movement of the motor. All movements can be interrupted by activation of an end-switch or issuance of a stop command. The Stepper Module will try to keep track of the position at all times (it should be able to do so unless there is a loss of steps). This way, you can target absolute positions. Some of the following commands can also be [bound to one of the IO ports](#bind-movement-trigger-to-IO-port).
 
@@ -76,66 +140,6 @@ Alternatively, you can [bind a trigger to one of the IO ports](#bind-movement-tr
       GET 1 uInt16: peak velocity [steps / s, 0 = use global peak velocity]
       GET 1 uInt16: acceleration [steps / s^2, 0 = use global acceleration]
 
-
-# Movement Parameters
-All of the motors movements are defined by an acceleration phase, a peak velocity and a deceleration phase (the sole exception being the [emergency stop](#emergency-stop)).
-
-* ## Set Acceleration
-  This parameter is valid for, both, the acceleration and the deceleration phase.
-
-      PUT 1 uInt8:  65 ('A')
-      PUT 1 uInt16: acceleration [steps / s^2]
-
-* ## Get Acceleration
-
-      PUT 2 uInt8:  71, 65 ('GA')
-      GET 1 uInt16: acceleration [steps / s^2]
-
-* ## Set peak velocity
-
-      PUT 1 uInt8:  86 ('V')
-      PUT 1 uInt16: peak velocity [steps / s]
-
-* ## Get peak velocity
-
-      PUT 2 uInt8:  71, 86 ('GV')
-      GET 1 uInt16: peak velocity [steps / s]
-
-
-# Motor Parameters
-
-* ## Set RMS current
-  Set the driver's RMS current output to the motor (up to 850mA for TMC2130, up to 2000mA for TMC5160).
-
-      PUT 1 uInt8:  73 ('I')
-      PUT 1 uInt16: RMS current [mA]
-
-* ## Get RMS current
-
-      PUT 2 uInt8:  71, 73 ('GI')
-      GET 1 uInt16: RMS current [mA]
-
-* ## Set hold current
-  Set the current for standstill (up to 850mA for TMC2130, up to 2000mA for TMC5160; 0mA corresponds to free-wheeling mode).
-
-      PUT 1 uInt8:  73 ('i')
-      PUT 1 uInt16: hold current [mA]
-
-* ## Get RMS current
-
-      PUT 2 uInt8:  71, 73 ('Gi')
-      GET 1 uInt16: hold current [mA]
-
-* ## Set chopper mode
-  You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
-
-      PUT 1 uInt8:  67 ('C')
-      PUT 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
-
-* ## Get chopper mode
-
-      PUT 2 uInt8:  71, 67 ('GC')
-      GET 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
 
 
 # IO ports
