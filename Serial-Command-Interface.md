@@ -4,7 +4,7 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 # Moving the Motor
 The following serial commands control the movement of the motor. All movements can be interrupted by activation of an end-switch or issuance of a stop command. The Stepper Module will try to keep track of the position at all times (it should be able to do so unless there is a loss of steps). This way, you can target absolute positions. Some of the following commands can also be [bound to one of the IO ports](#bind-movement-trigger-to-IO-port).
 
-* ## Move forwards
+* ## Control of Movement
 
   Start continuous movement forwards.
 
@@ -43,10 +43,6 @@ The following serial commands control the movement of the motor. All movements c
 
       PUT 1 uInt8: 90 ('Z')
 
-
-# Stopping the motor
-In addition to using end-switches, the motor can also be stopped by means of serial commands. Either of the two stop commands can be [bound to one of the module's IO ports](#bind-movement-trigger-to-IO-port).
-
 * ## Soft stop
   Decelerate the motor to a complete standstill.
 
@@ -81,7 +77,7 @@ Alternatively, you can [bind a trigger to one of the IO ports](#bind-movement-tr
       GET 1 uInt16: acceleration [steps / s^2, 0 = use global acceleration]
 
 
-# Configuration of movement parameters
+# Movement Parameters
 All of the motors movements are defined by an acceleration phase, a peak velocity and a deceleration phase (the sole exception being the [emergency stop](#emergency-stop)).
 
 * ## Set Acceleration
@@ -106,7 +102,7 @@ All of the motors movements are defined by an acceleration phase, a peak velocit
       GET 1 uInt16: peak velocity [steps / s]
 
 
-# Configuration of motor parameters
+# Motor Parameters
 
 * ## Set RMS current
   Set the driver's RMS current output to the motor (up to 850mA for TMC2130, up to 2000mA for TMC5160).
@@ -142,7 +138,7 @@ All of the motors movements are defined by an acceleration phase, a peak velocit
       GET 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
 
 
-# Configuration of IO ports
+# IO ports
 
 
 * ## Bind function to IO port
