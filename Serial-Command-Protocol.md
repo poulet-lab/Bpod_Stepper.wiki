@@ -1,1 +1,0 @@
-Bpod_Stepper can communicate with a PC or a [Bpod State Machine](https://www.sanworks.io/shop/products.php?productFamily=bpod) using a serial command protocol.
