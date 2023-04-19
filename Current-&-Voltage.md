@@ -5,7 +5,7 @@ A stepper motor's rated current is the maximum current that the motor is designe
 
 ## RMS Current
 
-The root mean square current or RMS current of a stepper motor is a measure of the average current that the motor draws during operation. It takes into account the fact that the current drawn by the motor varies as it steps. With a microstepping driver (as used in the _Bpod Stepper Module_) the current fluctuations resemble a sine wave and the motor's maximum RMS current can be calculated [by dividing the rated current by the square-root of two](https://en.wikipedia.org/wiki/Root_mean_square#In_common_waveforms) (i.e., approximately 70% of the rated current):
+The RMS (root mean square) current of a stepper motor is a measure of the average current that the motor draws during operation. It takes into account the fact that the current drawn by the motor varies as it steps. With a microstepping driver (as used in the _Bpod Stepper Module_) the current fluctuations resemble a sine wave and the motor's maximum RMS current can be calculated [by dividing the rated current by the square-root of two](https://en.wikipedia.org/wiki/Root_mean_square#In_common_waveforms) (i.e., approximately 70% of the rated current):
 
 $$I_{\text{RMS}} = \frac{I_{\text{rated}}}{\sqrt{2}}$$
 
