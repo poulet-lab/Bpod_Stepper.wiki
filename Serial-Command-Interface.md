@@ -5,39 +5,40 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 # Motor Parameters
 
 ### RMS current
-The RMS (root mean square) current of a stepper motor is an indication of the average current drawn by the motor while in operation. Depending on the driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving versus one that is resting.
+The RMS (root mean square) current of a stepper motor is an indication of the average current drawn by the motor while in operation. Depending on the driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving (_RMS run current_) versus one that is resting (_RMS hold current_).
 
-  * ##### Set RMS current
+  * **Set RMS run current**
 
-      PUT 1 uInt8:  73 ('I')
-      PUT 1 uInt16: RMS current [mA]
+        PUT 1 uInt8:  73 ('I')
+        PUT 1 uInt16: RMS current [mA]
 
-  * ## Get RMS current
+  * **Get RMS run current**
 
-      PUT 2 uInt8:  71, 73 ('GI')
-      GET 1 uInt16: RMS current [mA]
+        PUT 2 uInt8:  71, 73 ('GI')
+        GET 1 uInt16: RMS current [mA]
 
-* ## Set hold current
-  Set the current for standstill (up to 850mA for TMC2130, up to 2000mA for TMC5160; 0mA corresponds to free-wheeling mode).
+  * **Set RMS hold current**
 
-      PUT 1 uInt8:  73 ('i')
-      PUT 1 uInt16: hold current [mA]
+        PUT 1 uInt8:  73 ('i')
+        PUT 1 uInt16: hold current [mA]
 
-* ## Get RMS current
+  * **Get RMS hold current**
 
-      PUT 2 uInt8:  71, 73 ('Gi')
-      GET 1 uInt16: hold current [mA]
+        PUT 2 uInt8:  71, 73 ('Gi')
+        GET 1 uInt16: hold current [mA]
 
-* ## Set chopper mode
-  You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
+### Chopper mode
+You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
 
-      PUT 1 uInt8:  67 ('C')
-      PUT 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
+  * **Set chopper Mmde**
 
-* ## Get chopper mode
+        PUT 1 uInt8:  67 ('C')
+        PUT 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
 
-      PUT 2 uInt8:  71, 67 ('GC')
-      GET 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
+  * **Get chopper mode**
+
+        PUT 2 uInt8:  71, 67 ('GC')
+        GET 1 uInt8:  chopper mode [0 = PWM, 1 = voltage, 2 = constant T_OFF]
 
 
 
