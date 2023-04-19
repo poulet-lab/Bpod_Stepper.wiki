@@ -4,17 +4,18 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 # Moving the Motor
 The following serial commands control the movement of the motor. All movements can be interrupted by activation of an end-switch or issuance of a stop command. The Stepper Module will try to keep track of the position at all times (it should be able to do so unless there is a loss of steps). This way, you can target absolute positions. Some of the following commands can also be [bound to one of the IO ports](#bind-movement-trigger-to-IO-port).
 
-* #### Move forwards
+* ## Move forwards
+
   Start continuous movement forwards.
 
       PUT 1 uInt8: 70 ('F')
 
-* #### Move backwards
+* ## Move backwards
   Start continuous movement backwards.
 
       PUT 1 uInt8: 66 ('B')
 
-* #### Move to a relative position
+* ## Move to a relative position
   Move a defined number of steps relative to the current position. Positive numbers will result in clockwise, negative numbers in counter-clockwise rotation.
 
       PUT 1 uInt8: 83 ('S')
@@ -46,12 +47,12 @@ The following serial commands control the movement of the motor. All movements c
 # Stopping the motor
 In addition to using end-switches, the motor can also be stopped by means of serial commands. Either of the two stop commands can be [bound to one of the module's IO ports](#bind-movement-trigger-to-IO-port).
 
-* #### Soft stop
+* ## Soft stop
   Decelerate the motor to a complete standstill.
 
       PUT 1 uInt8: 120 ('x')
 
-* #### Emergency stop
+* ## Emergency stop
   Stop the motor abruptly. Depending on motor speed this will lead to a loss of steps.
 
       PUT 1 uInt8: 88 ('X')
