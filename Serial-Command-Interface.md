@@ -4,7 +4,7 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 
 # Motor Parameters
 
-## RMS current
+## RMS Current
 The RMS (root mean square) current of a stepper motor is an indication of the average current drawn by the motor while in operation. Depending on the driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving (_RMS run current_) versus one that is resting (_RMS hold current_).
 
   * **Set RMS run current**
@@ -27,7 +27,7 @@ The RMS (root mean square) current of a stepper motor is an indication of the av
         PUT 2 uInt8:  71, 73 ('Gi')
         GET 1 uInt16: hold current [mA]
 
-## Chopper mode
+## Chopper Mode
 You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
 
   * **Set chopper Mmde**
