@@ -7,7 +7,7 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 ## RMS Current
 The RMS (root mean square) current of a stepper motor is an indication of the average current drawn by the motor while in operation. It affects the motor's torque and has an effect on how hot the motor runs. **Please consult the motor's datasheet before setting the RMS Current!**
 
-Depending on the driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving (_"RMS run current"_) versus one that is resting (_"RMS hold current"_).
+Depending on the specific driver used, the _Bpod Stepper Module_ can support RMS current of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving (_"RMS run current"_) versus one that is resting (_"RMS hold current"_).
 
   * **Set RMS run current**
 
