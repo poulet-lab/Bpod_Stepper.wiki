@@ -10,22 +10,22 @@ Depending on the specific driver used, the _Bpod Stepper Module_ can support RMS
   * **Set RMS _run_ current**
 
         PUT 1 uInt8:  73 ('I')
-        PUT 1 uInt16: RMS current [mA]
+        PUT 1 uInt16: RMS run current [mA]
 
   * **Get RMS _run_ current**
 
         PUT 2 uInt8:  71, 73 ('GI')
-        GET 1 uInt16: RMS current [mA]
+        GET 1 uInt16: RMS run current [mA]
 
   * **Set RMS _hold_ current**
 
         PUT 1 uInt8:  73 ('i')
-        PUT 1 uInt16: hold current [mA]
+        PUT 1 uInt16: RMS hold current [mA]
 
   * **Get RMS _hold_ current**
 
         PUT 2 uInt8:  71, 73 ('Gi')
-        GET 1 uInt16: hold current [mA]
+        GET 1 uInt16: RMS hold current [mA]
 
 ## Chopper Mode
 You can select between three different chopper modes: a PWM chopper ("spreadCycle"), a voltage chopper ("stealthChop") and a classical constant off-time chopper. The voltage chopper offers extremely quiet operation at standstill and low to medium speeds. Depending on the use case, the PWM chopper can perform better at higher speeds. The constant off-time chopper will perform similarly to the PWM chopper but produce more noise. Refer to [the Trinamic website](https://www.trinamic.com/technology/motor-control-technology/chopper-modes/) for more details.
