@@ -20,8 +20,6 @@ $$U_{\text{rated}} = R_{\text{coil}} * I_{\text{rated}}$$
 This, however, is not the maximum voltage you can drive the motor at. When selecting the driver supply voltage, keep in mind that a higher voltage will decrease the rise time of the coil current, resulting in greater torque at higher velocities. The motor's torque diagrams are typically based on a specific supply voltage, but you can adjust the velocity axis in proportion to the supply voltage to adapt the curve. For example, if the curve is based on a 48V supply voltage and you plan to operate at 24V, you can halve all values on the x-axis to estimate the motor's performance. As a rule of thumb use between 4 and 22 times the rated voltage as a supply voltage (a typical value being eight times the rated voltage). The *Bpod Stepper Module* is rated for a supply voltage of 5.5V to 24V.
 
 
-With each motor step, a very high voltage (typically eight times the motor’s nominal voltage) is supplied to the motor windings. This high voltage gives a very short current rise time, according to the relationship for an inductor (dI/dt = V/L)
-
 ## Warning / Disclaimer
 
 It is important to note that these guidelines should be used with caution. The actual safe parameters for a stepper motor may depend on a variety of factors, such as the ambient temperature, cooling conditions, and the duty cycle of the motor. It's always a good idea to consult the manufacturer's recommendations or seek expert advice if you're unsure about the safe operating conditions for your motor.
