@@ -5,7 +5,7 @@ The _Bpod Stepper Module_ can communicate with a PC or a [Bpod State Machine](ht
 # Motor Parameters
 
 ## RMS Current
-Depending on the specific driver used, the _Bpod Stepper Module_ can support RMS currents of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving (_"RMS run current"_) versus one that is resting (_"RMS hold current"_).
+Depending on the specific driver used, the _Bpod Stepper Module_ can support RMS currents of up to 850mA (TMC2130) or up to 2000mA (TMC5160). Moreover, the module allows for separate current settings for a motor that is moving ("RMS _run_ current") versus one that is resting ("RMS _hold_ current").
 
   * **Set RMS _run_ current**
 
